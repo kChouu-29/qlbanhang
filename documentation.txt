@@ -1,0 +1,168 @@
+=== DOCUMENTATION: CHỨC NĂNG VÀ NHIỆM VỤ CỦA CÁC FILE ===
+
+=== CONFIG FILES ===
+
+1. config.php
+- Định nghĩa các hằng số và cấu hình cơ bản của ứng dụng
+- Thiết lập thông tin kết nối database
+- Cấu hình môi trường phát triển
+- Định nghĩa BASE_URL và SITE_NAME
+- Quản lý error reporting
+
+2. config/database.php
+- Cung cấp kết nối PDO đến MySQL database
+- Quản lý singleton connection pattern
+- Xử lý lỗi kết nối database
+- Cấu hình các tham số PDO
+
+=== CONTROLLERS ===
+
+1. authController.php
+- Xử lý đăng nhập/đăng xuất người dùng
+- Quản lý đăng ký tài khoản mới
+- Xử lý phiên đăng nhập (session management)
+- Phân quyền người dùng (admin/customer)
+- Validate dữ liệu đăng nhập/đăng ký
+
+2. productController.php
+- CRUD operations cho sản phẩm
+- Xử lý upload ảnh sản phẩm
+- Quản lý danh mục sản phẩm
+- Hiển thị danh sách và chi tiết sản phẩm
+- Validate dữ liệu sản phẩm
+
+3. cartController.php
+- Quản lý giỏ hàng
+- Thêm/xóa sản phẩm khỏi giỏ hàng
+- Cập nhật số lượng sản phẩm
+- Tính tổng tiền giỏ hàng
+- Xử lý session giỏ hàng
+
+4. orderController.php
+- Xử lý đặt hàng
+- Quản lý trạng thái đơn hàng
+- Xem lịch sử đơn hàng
+- Thống kê đơn hàng
+- Xuất báo cáo đơn hàng
+
+5. categoryController.php
+- CRUD operations cho danh mục
+- Hiển thị cây danh mục
+- Quản lý quan hệ danh mục-sản phẩm
+- Validate dữ liệu danh mục
+
+6. userController.php
+- Quản lý thông tin người dùng
+- CRUD operations cho user
+- Phân quyền và vai trò
+- Đổi mật khẩu
+- Thống kê người dùng
+
+=== MODELS ===
+
+1. user.php
+- Tương tác với bảng users trong database
+- Mã hóa và xác thực mật khẩu
+- Quản lý thông tin người dùng
+- Xử lý phân quyền
+- Validate dữ liệu user
+
+2. product.php
+- Tương tác với bảng products
+- Quản lý thông tin sản phẩm
+- Xử lý quan hệ với categories
+- Quản lý hình ảnh sản phẩm
+- Tìm kiếm và lọc sản phẩm
+
+3. category.php
+- Tương tác với bảng categories
+- Quản lý cấu trúc danh mục
+- Xử lý quan hệ với products
+- Validate dữ liệu danh mục
+
+4. order.php
+- Tương tác với bảng orders
+- Quản lý đơn hàng và chi tiết đơn hàng
+- Xử lý trạng thái đơn hàng
+- Tính toán doanh thu
+- Thống kê báo cáo
+
+5. cart.php
+- Quản lý giỏ hàng trong session
+- Tính toán tổng tiền
+- Xử lý thêm/xóa/cập nhật sản phẩm
+- Validate số lượng sản phẩm
+
+=== HELPERS ===
+
+1. auth.php
+- Cung cấp các hàm kiểm tra đăng nhập
+- Xác thực quyền truy cập
+- Quản lý session người dùng
+- Các tiện ích bảo mật
+
+2. common.php
+- Hệ thống template (view/layout)
+- Các hàm tiện ích dùng chung
+- Xử lý upload file
+- Format dữ liệu
+- Các hàm helper khác
+
+=== VIEWS ===
+
+1. admin/
+- Dashboard quản trị
+- Giao diện quản lý hệ thống
+- Thống kê và báo cáo
+
+2. categories/
+- Form thêm/sửa danh mục
+- Hiển thị danh sách danh mục
+- Cấu trúc cây danh mục
+
+3. products/
+- Form thêm/sửa sản phẩm
+- Danh sách sản phẩm
+- Chi tiết sản phẩm
+- Upload ảnh sản phẩm
+
+4. users/
+- Quản lý người dùng
+- Form thêm/sửa user
+- Thống kê người dùng
+
+5. orders/
+- Quản lý đơn hàng
+- Chi tiết đơn hàng
+- Thống kê doanh thu
+- Báo cáo bán hàng
+
+6. frontend/
+- Giao diện người dùng
+- Hiển thị sản phẩm
+- Giỏ hàng
+- Đặt hàng
+- Trang thông tin
+
+=== PUBLIC ===
+
+1. assets/css/
+- Các file CSS của template
+- Style tùy chỉnh
+- Responsive design
+
+2. assets/js/
+- Javascript xử lý frontend
+- Ajax requests
+- Form validation
+- Shopping cart
+
+3. assets/img/
+- Hình ảnh hệ thống
+- Logo và icons
+- Banner
+
+4. uploads/
+- Thư mục lưu file upload
+- Hình ảnh sản phẩm
+- Tài liệu đính kèm
